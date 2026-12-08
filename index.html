@@ -351,6 +351,153 @@
       background: #cbd5e1;
     }
 
+    
+    /* ============================================================
+       FLUID MOTION & INTERACTIVE FEEDBACK ENGINE (v3.0)
+       ============================================================ */
+    @keyframes auroraDrift1 {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      33% { transform: translate3d(60px, 40px, 0) scale(1.12); }
+      66% { transform: translate3d(-45px, 25px, 0) scale(0.95); }
+    }
+    @keyframes auroraDrift2 {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      33% { transform: translate3d(-70px, -35px, 0) scale(1.15); }
+      66% { transform: translate3d(40px, -55px, 0) scale(0.92); }
+    }
+    @keyframes auroraDrift3 {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-55px, 45px, 0) scale(1.18); }
+    }
+    .aurora-orb-1 { animation: auroraDrift1 18s ease-in-out infinite; will-change: transform; }
+    .aurora-orb-2 { animation: auroraDrift2 22s ease-in-out infinite; will-change: transform; }
+    .aurora-orb-3 { animation: auroraDrift3 26s ease-in-out infinite; will-change: transform; }
+
+    /* Seamless Infinite Flowing Telemetry Marquee */
+    @keyframes marqueeFlow {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .marquee-viewport {
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeFlow 36s linear infinite;
+      will-change: transform;
+    }
+    .marquee-viewport:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Interactive Cursor Spotlight on Glass Cards */
+    .glass-card {
+      position: relative;
+    }
+    @media (hover: hover) {
+      .glass-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.35s ease;
+        background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(16, 185, 129, 0.14), transparent 65%);
+      }
+      .glass-card:hover::after {
+        opacity: 1;
+      }
+      html.theme-daylight .glass-card::after {
+        background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(16, 185, 129, 0.10), transparent 65%);
+      }
+    }
+
+    /* Flowing Light Shimmer on Primary CTA Buttons */
+    .cta-primary-btn {
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-primary-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.32) 50%, transparent 100%);
+      transform: skewX(-20deg);
+      animation: ctaShimmer 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes ctaShimmer {
+      0%, 65% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    /* Tactile Click Ripple */
+    @keyframes rippleExpand {
+      0% { transform: translate(-50%, -50%) scale(0); opacity: 0.55; }
+      100% { transform: translate(-50%, -50%) scale(4.2); opacity: 0; }
+    }
+    .click-ripple-wave {
+      position: fixed;
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      border: 2px solid rgba(52, 211, 153, 0.75);
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.28), transparent 70%);
+      pointer-events: none;
+      z-index: 60;
+      animation: rippleExpand 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Subtle 3D Tilt Card */
+    .tilt-card {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    /* Non-destructive Smooth Scroll Glide (Always readable, never stuck invisible) */
+    @keyframes glideUpIn {
+      0% { opacity: 0.25; transform: translate3d(0, 18px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .glide-in-active {
+      animation: glideUpIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* Keep Live Topology Radar Panel Deep Dark & Crisp in Daylight Mode */
+    html.theme-daylight #topologyFlowPanel {
+      background-color: #070d1b !important;
+      border-color: rgba(16, 185, 129, 0.35) !important;
+      color: #e2e8f0 !important;
+    }
+    html.theme-daylight #topologyFlowPanel .topo-keep-light {
+      color: #e2e8f0 !important;
+    }
+    html.theme-daylight #topologyFlowPanel .topo-keep-muted {
+      color: #94a3b8 !important;
+    }
+    html.theme-daylight .marquee-strip {
+      background-color: rgba(255, 253, 249, 0.92) !important;
+      border-color: rgba(15, 23, 42, 0.12) !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aurora-orb-1, .aurora-orb-2, .aurora-orb-3,
+      .marquee-track, .cta-primary-btn::before {
+        animation: none !important;
+      }
+      .reveal-ready {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
     [x-cloak] { display: none !important; }
   </style>
 </head>
@@ -364,14 +511,14 @@
          :style="'width:' + scrollProgress + '%'"></div>
   </div>
 
-  <!-- Background Particle & Neural Tree Canvas -->
-  <canvas id="treeCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-35"></canvas>
+  <!-- Background Flowing Neural Field & Aurora Canvas -->
+  <canvas id="treeCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-55"></canvas>
   
-  <!-- Subtle Ambient Glows (Clipped inside viewport so zero horizontal overflow) -->
+  <!-- Flowing Ambient Aurora Glows (Clipped inside viewport so zero horizontal overflow) -->
   <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
-    <div class="absolute top-0 left-1/4 w-[480px] h-[480px] bg-cedar-600/10 rounded-full blur-[130px]"></div>
-    <div class="absolute bottom-10 right-10 w-[420px] h-[420px] bg-cyan-600/10 rounded-full blur-[130px]"></div>
-    <div class="absolute top-1/2 left-2/3 w-[360px] h-[360px] bg-amber-600/10 rounded-full blur-[120px]"></div>
+    <div class="aurora-orb-1 absolute top-0 left-1/4 w-[480px] h-[480px] bg-cedar-500/15 rounded-full blur-[130px]"></div>
+    <div class="aurora-orb-2 absolute bottom-10 right-10 w-[440px] h-[440px] bg-cyan-500/15 rounded-full blur-[130px]"></div>
+    <div class="aurora-orb-3 absolute top-1/2 left-2/3 w-[380px] h-[380px] bg-amber-500/10 rounded-full blur-[120px]"></div>
   </div>
 
   <!-- Global Toast Notification (Lifted above mobile bottom dock) -->
@@ -584,7 +731,7 @@
 
           <!-- Right Column: Official Dual Logo Presentation Card -->
           <div class="lg:col-span-5 relative">
-            <div class="glass-card p-6 sm:p-7 rounded-3xl border border-slate-700/80 shadow-2xl relative overflow-hidden group">
+            <div class="glass-card tilt-card p-6 sm:p-7 rounded-3xl border border-slate-700/80 shadow-2xl relative overflow-hidden group">
               <div class="absolute -right-12 -top-12 w-40 h-40 bg-cedar-500/15 rounded-full blur-2xl group-hover:bg-cedar-500/25 transition-all"></div>
               
               <!-- Tab Switcher for Dual Logos -->
@@ -657,7 +804,7 @@
         <div class="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           
           <!-- KPI 1: Zero Outage -->
-          <div class="glass-card glass-card-hover p-6 rounded-2xl border border-slate-800 relative overflow-hidden group">
+          <div @click="jumpToSection('telemetry', '已跳轉至六朵雲即時遙測雷達')" role="button" tabindex="0" class="cursor-pointer glass-card glass-card-hover tilt-card p-6 rounded-2xl border border-slate-800 relative overflow-hidden group">
             <div class="absolute -right-4 -bottom-4 w-24 h-24 bg-cedar-500/5 rounded-full blur-xl group-hover:bg-cedar-500/15 transition-all"></div>
             <div class="flex items-center justify-between mb-3">
               <span class="text-xs font-mono uppercase tracking-wider text-slate-400">High Availability</span>
@@ -674,7 +821,7 @@
           </div>
 
           <!-- KPI 2: FinOps Cost Optimization -->
-          <div class="glass-card glass-card-hover p-6 rounded-2xl border border-slate-800 relative overflow-hidden group">
+          <div @click="jumpToSection('simulator', '已跳轉至 FinOps 成本效益模擬器')" role="button" tabindex="0" class="cursor-pointer glass-card glass-card-hover tilt-card p-6 rounded-2xl border border-slate-800 relative overflow-hidden group">
             <div class="absolute -right-4 -bottom-4 w-24 h-24 bg-amber-500/5 rounded-full blur-xl group-hover:bg-amber-500/15 transition-all"></div>
             <div class="flex items-center justify-between mb-3">
               <span class="text-xs font-mono uppercase tracking-wider text-slate-400">FinOps Discipline</span>
@@ -690,7 +837,7 @@
           </div>
 
           <!-- KPI 3: AI Engineering Velocity -->
-          <div class="glass-card glass-card-hover p-6 rounded-2xl border border-slate-800 relative overflow-hidden group">
+          <div @click="jumpToSection('pillars', '已跳轉至四大長青支柱與 AI 治理')" role="button" tabindex="0" class="cursor-pointer glass-card glass-card-hover tilt-card p-6 rounded-2xl border border-slate-800 relative overflow-hidden group">
             <div class="absolute -right-4 -bottom-4 w-24 h-24 bg-neonCyan/5 rounded-full blur-xl group-hover:bg-neonCyan/15 transition-all"></div>
             <div class="flex items-center justify-between mb-3">
               <span class="text-xs font-mono uppercase tracking-wider text-slate-400">AI Acceleration</span>
@@ -725,6 +872,46 @@
 
       </div>
     </section>
+
+    <!-- FLOWING LIVE TELEMETRY & CAPABILITIES MARQUEE STREAM -->
+    <div class="marquee-strip relative z-10 w-full border-y border-slate-800/80 bg-obsidian-900/75 py-3 overflow-hidden" aria-label="即時多雲能力與遙測流">
+      <div class="marquee-viewport w-full">
+        <div class="marquee-track items-center gap-4 text-xs font-mono">
+          <template x-for="copy in [1, 2]" :key="copy">
+            <div class="flex items-center gap-4 pr-4 shrink-0">
+              <button @click="jumpToSection('telemetry', '查看 GCP GKE 即時遙測')" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-obsidian-950/90 border border-emerald-500/30 text-emerald-300 hover:border-emerald-400 transition-colors">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>GCP GKE asia-east1 • <span x-text="cloudNodes[0]?.latency || 12"></span>ms</span>
+              </button>
+              <button @click="jumpToSection('telemetry', '查看 AWS EKS 即時遙測')" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-obsidian-950/90 border border-amber-500/30 text-amber-300 hover:border-amber-400 transition-colors">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                <span>AWS EKS Tokyo • <span x-text="cloudNodes[1]?.latency || 18"></span>ms</span>
+              </button>
+              <button @click="jumpToSection('telemetry', '查看 Azure AKS 即時遙測')" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-obsidian-950/90 border border-cyan-500/30 text-cyan-300 hover:border-cyan-400 transition-colors">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                <span>AZURE AKS EastAsia • <span x-text="cloudNodes[2]?.latency || 21"></span>ms</span>
+              </button>
+              <button @click="jumpToSection('simulator', '試算 FinOps 成本節省')" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-obsidian-950/90 border border-amber-500/30 text-amber-300 hover:border-amber-400 transition-colors">
+                <i class="fa-solid fa-coins text-amber-400"></i>
+                <span>FINOPS -30% CLOUD TCO</span>
+              </button>
+              <button @click="jumpToSection('pillars', '探索 ISO 42001 可信任 AI 治理')" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-obsidian-950/90 border border-cyan-500/30 text-cyan-300 hover:border-cyan-400 transition-colors">
+                <i class="fa-solid fa-shield-halved text-cyan-400"></i>
+                <span>ISO 42001 TRUSTWORTHY AI</span>
+              </button>
+              <button @click="jumpToSection('scenarios', '探索智慧製造 AIoT 邊緣架構')" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-obsidian-950/90 border border-emerald-500/30 text-emerald-300 hover:border-emerald-400 transition-colors">
+                <i class="fa-solid fa-industry text-emerald-400"></i>
+                <span>AIoT EDGE &lt;15ms ZERO DOWNTIME</span>
+              </button>
+              <button @click="jumpToSection('telemetry', '啟動多雲即時流量吞吐觀測')" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-obsidian-950/90 border border-cedar-500/40 text-cedar-300 hover:border-cedar-400 transition-colors">
+                <i class="fa-solid fa-bolt text-cedar-400"></i>
+                <span>LIVE THROUGHPUT: <span x-text="telemetrySummary.throughput.toLocaleString()"></span> req/s</span>
+              </button>
+            </div>
+          </template>
+        </div>
+      </div>
+    </div>
 
     <!-- SECTION: THE CEDAR STORY (樹木年輪與生長歷程) -->
     <section id="story" class="py-14 sm:py-20 lg:py-24 bg-obsidian-900/60 border-t border-slate-800/80 relative">
@@ -927,6 +1114,11 @@
               <i class="fa-solid fa-triangle-exclamation animate-bounce"></i>
               <span x-text="isFailoverSimulating ? '容災演練進行中...' : '⚡ 模擬突發斷線 (Chaos Failover)'"></span>
             </button>
+            <button @click="triggerTrafficSurge(); playAudio('toggle')" :disabled="trafficBoost > 1"
+                    class="px-4 py-2.5 rounded-xl border border-cyan-500/50 bg-cyan-950/50 hover:bg-cyan-900/60 text-cyan-300 font-mono text-xs flex items-center gap-2 transition-all shadow-glow-cyan disabled:opacity-60">
+              <i class="fa-solid fa-wave-square"></i>
+              <span x-text="trafficBoost > 1 ? '⚡ 2x 尖峰流量壓測中...' : '🌊 注入 2x 尖峰流量脈衝'"></span>
+            </button>
             <button @click="restoreAllNodes(); playAudio('success')"
                     class="px-4 py-2.5 rounded-xl border border-emerald-500/50 bg-emerald-950/50 hover:bg-emerald-900/60 text-emerald-300 font-mono text-xs flex items-center gap-2 transition-all shadow-glow-cedar">
               <i class="fa-solid fa-rotate"></i>
@@ -969,6 +1161,38 @@
               <span class="text-amber-400">VERIFIED</span>
             </div>
             <div class="text-xs text-amber-300 font-mono mt-1">● ISO 42001 審計日誌全鏈加密</div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE LIVE 6-CLOUD TOPOLOGY FLOW CANVAS -->
+        <div id="topologyFlowPanel" class="mb-8 rounded-3xl border border-cedar-500/30 bg-[#070d1b] p-4 sm:p-6 shadow-2xl relative overflow-hidden">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+              <span class="font-mono text-xs sm:text-sm font-bold text-white topo-keep-light tracking-wide">LIVE 6-CLOUD ANYCAST MESH FLOW</span>
+              <span class="hidden sm:inline-flex text-xs font-mono px-2.5 py-0.5 rounded-full bg-emerald-950/90 border border-emerald-500/40 text-emerald-300"
+                    x-text="trafficBoost > 1 ? 'SURGE 2.0x ACTIVE' : (isFailoverSimulating ? 'AUTO-REROUTING 86ms' : 'ACTIVE-ACTIVE FLOW')"></span>
+            </div>
+            <div class="text-xs font-mono text-slate-400 topo-keep-muted flex items-center gap-2">
+              <i class="fa-solid fa-hand-pointer text-cyan-400"></i>
+              <span>點擊畫面上任一雲端節點，即時演練單點故障與流量改道</span>
+            </div>
+          </div>
+          <div class="relative w-full h-[270px] sm:h-[320px] rounded-2xl bg-[#040814] border border-slate-800/90 overflow-hidden">
+            <canvas id="topologyCanvas" class="w-full h-full block cursor-pointer"></canvas>
+            <!-- Hover / Tap Node HUD -->
+            <div x-show="hoveredTopoNode" x-transition.opacity
+                 class="pointer-events-none absolute bottom-3 left-3 right-3 sm:right-auto sm:max-w-sm px-3.5 py-2.5 rounded-xl bg-obsidian-950/90 border border-cedar-500/40 text-xs font-mono text-slate-200 flex items-center justify-between gap-4 shadow-lg" x-cloak>
+              <div>
+                <div class="font-bold text-white" x-text="hoveredTopoNode?.name"></div>
+                <div class="text-slate-400" x-text="hoveredTopoNode?.region"></div>
+              </div>
+              <div class="text-right">
+                <div :class="hoveredTopoNode?.status === 'down' ? 'text-red-400 font-bold' : 'text-emerald-400 font-bold'"
+                     x-text="hoveredTopoNode?.status === 'down' ? 'FAULT (點擊重啟)' : (hoveredTopoNode?.latency + 'ms • ' + hoveredTopoNode?.weight + '%')"></div>
+                <div class="text-slate-400">點擊節點切換狀態</div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -1739,10 +1963,29 @@
           <!-- Left: Parameter Sliders & Controllers -->
           <div class="lg:col-span-5 glass-card p-5 sm:p-8 rounded-3xl border border-slate-700/80 flex flex-col justify-between space-y-6">
             <div>
-              <h3 class="font-display text-xl font-bold text-white mb-4 flex items-center gap-2">
+              <h3 class="font-display text-xl font-bold text-white mb-3 flex items-center gap-2">
                 <i class="fa-solid fa-sliders text-cedar-400"></i>
                 <span>企業現狀參數設定</span>
               </h3>
+
+              <!-- One-Click Enterprise Scenario Presets -->
+              <div class="mb-5">
+                <span class="text-xs font-mono text-slate-400 block mb-2">⚡ 一鍵套用產業實戰範本 (互動連動曲線)</span>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                  <button @click="applySimPreset('mfg')" class="min-h-[38px] px-2.5 py-1.5 rounded-xl bg-obsidian-900 border border-slate-700 hover:border-emerald-400 text-slate-200 hover:text-emerald-300 transition-all text-left flex items-center gap-1.5">
+                    <span>🏭</span><span>智慧製造 AIoT</span>
+                  </button>
+                  <button @click="applySimPreset('game')" class="min-h-[38px] px-2.5 py-1.5 rounded-xl bg-obsidian-900 border border-slate-700 hover:border-amber-400 text-slate-200 hover:text-amber-300 transition-all text-left flex items-center gap-1.5">
+                    <span>🎮</span><span>全球高併發遊戲</span>
+                  </button>
+                  <button @click="applySimPreset('fin')" class="min-h-[38px] px-2.5 py-1.5 rounded-xl bg-obsidian-900 border border-slate-700 hover:border-cyan-400 text-slate-200 hover:text-cyan-300 transition-all text-left flex items-center gap-1.5">
+                    <span>🏦</span><span>金融合規 AI</span>
+                  </button>
+                  <button @click="applySimPreset('saas')" class="min-h-[38px] px-2.5 py-1.5 rounded-xl bg-obsidian-900 border border-slate-700 hover:border-cedar-400 text-slate-200 hover:text-cedar-300 transition-all text-left flex items-center gap-1.5">
+                    <span>🚀</span><span>跨國 SaaS 擴張</span>
+                  </button>
+                </div>
+              </div>
 
               <!-- Monthly Cloud Spend Slider -->
               <div class="space-y-2 mb-6">
@@ -2407,6 +2650,8 @@
 
         // Live Telemetry Nodes State
         isFailoverSimulating: false,
+        trafficBoost: 1,
+        hoveredTopoNode: null,
         terminalPaused: false,
         telemetrySummary: {
           avgLatency: 18.4,
@@ -2640,6 +2885,9 @@
           } catch (e) {}
 
           this.initCanvas();
+          this.initTopologyCanvas();
+          this.initInteractiveMotion();
+          this.animateHeroKpis();
           this.initChart();
           this.recalcSimulator();
           this.startTelemetryJitter();
@@ -2762,7 +3010,7 @@
               }
             });
             this.telemetrySummary.avgLatency = Math.round((18.0 + (Math.random() - 0.5) * 0.8) * 10) / 10;
-            this.telemetrySummary.throughput = Math.round(184000 + (Math.random() - 0.5) * 3500);
+            this.telemetrySummary.throughput = Math.round((184000 + (Math.random() - 0.5) * 3500) * this.trafficBoost);
           }, 3000);
         },
 
@@ -3117,10 +3365,370 @@ ${this.form.message || '（暫無額外補充，由總架構師於會議中深�
           });
         },
 
+        jumpToSection(sectionId, toastMsg) {
+          this.playAudio('click');
+          const el = document.getElementById(sectionId);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (toastMsg) this.showToast('✨ ' + toastMsg);
+        },
+
+        animateHeroKpis() {
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          const targets = { outage: 100, cost: 30, velocity: 100, years: 27 };
+          const duration = 900;
+          const start = performance.now();
+          const step = (now) => {
+            const p = Math.min(1, (now - start) / duration);
+            const ease = 1 - Math.pow(1 - p, 3);
+            this.kpis.outage = Math.round(targets.outage * ease);
+            this.kpis.cost = Math.round(targets.cost * ease);
+            this.kpis.velocity = Math.round(targets.velocity * ease);
+            this.kpis.years = Math.round(targets.years * ease);
+            if (p < 1) requestAnimationFrame(step);
+            else {
+              this.kpis.outage = 100;
+              this.kpis.cost = 30;
+              this.kpis.velocity = 100;
+              this.kpis.years = 27;
+            }
+          };
+          requestAnimationFrame(step);
+        },
+
+        triggerTrafficSurge() {
+          if (this.trafficBoost > 1) return;
+          this.trafficBoost = 2.0;
+          this.telemetrySummary.throughput = Math.round(184520 * 2.05);
+          this.addTerminalLog('AUTOSCALE-HPA', 'bg-cyan-950 text-cyan-300 border border-cyan-500/40', 'text-cyan-300 font-bold', '2.0x global traffic surge injected (378,000 req/s). GKE/EKS/AKS HPA auto-scaled +64 pods in 1.4s. Latency stable.');
+          this.showToast('🌊 已注入 2x 全球尖峰流量！六朵雲自動彈性擴容與封包加速運行中');
+          setTimeout(() => {
+            this.trafficBoost = 1;
+            this.addTerminalLog('AUTOSCALE-COOL', 'bg-emerald-950 text-emerald-300 border border-emerald-500/40', 'text-emerald-300', 'Traffic surge subsided. FinOps right-sizer reclaimed idle spot nodes automatically.');
+          }, 8000);
+        },
+
+        applySimPreset(type) {
+          const presets = {
+            mfg:  { spend: 85,  nodes: 240, focus: 'iot',    label: '🏭 已套用「智慧製造 AIoT」實戰模型' },
+            game: { spend: 190, nodes: 680, focus: 'ha',     label: '🎮 已套用「全球高併發六雲遊戲」實戰模型' },
+            fin:  { spend: 140, nodes: 360, focus: 'ai',     label: '🏦 已套用「金融合規 ISO 42001 AI」模型' },
+            saas: { spend: 110, nodes: 420, focus: 'finops', label: '🚀 已套用「跨國 SaaS FinOps 擴張」模型' }
+          };
+          const p = presets[type];
+          if (!p) return;
+          this.monthlySpend = p.spend;
+          this.instanceCount = p.nodes;
+          this.simFocus = p.focus;
+          this.recalcSimulator();
+          this.playAudio('success');
+          this.showToast(p.label);
+        },
+
+        initInteractiveMotion() {
+          const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+          // 1. Cursor Spotlight Glow on all .glass-card + subtle 3D tilt on .tilt-card
+          if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+            document.addEventListener('pointermove', (e) => {
+              const card = e.target.closest && e.target.closest('.glass-card');
+              if (card) {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+                card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+                if (!prefersReduced && card.classList.contains('tilt-card')) {
+                  const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -5;
+                  const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 5;
+                  card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+                }
+              }
+            }, { passive: true });
+
+            document.addEventListener('pointerout', (e) => {
+              const card = e.target.closest && e.target.closest('.tilt-card');
+              if (card && (!e.relatedTarget || !card.contains(e.relatedTarget))) {
+                card.style.transform = '';
+              }
+            }, { passive: true });
+          }
+
+          // 2. Tactile Click Ripple Wave on interactive buttons & cards
+          if (!prefersReduced) {
+            document.addEventListener('pointerdown', (e) => {
+              const target = e.target.closest && e.target.closest('button, a, [role="button"], #topologyCanvas');
+              if (!target) return;
+              const wave = document.createElement('span');
+              wave.className = 'click-ripple-wave';
+              wave.style.left = e.clientX + 'px';
+              wave.style.top = e.clientY + 'px';
+              document.body.appendChild(wave);
+              setTimeout(() => wave.remove(), 660);
+            }, { passive: true });
+          }
+
+          // 3. Non-destructive Scroll Glide for Headings & Cards (Always 100% visible)
+          if (!prefersReduced && 'IntersectionObserver' in window) {
+            const targets = document.querySelectorAll('section:not(#hero) h2, section:not(#hero) .glass-card');
+            const observer = new IntersectionObserver((entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('glide-in-active');
+                  observer.unobserve(entry.target);
+                }
+              });
+            }, { threshold: 0.05 });
+
+            targets.forEach((el) => {
+              const rect = el.getBoundingClientRect();
+              if (rect.top >= window.innerHeight) {
+                observer.observe(el);
+              }
+            });
+          }
+        },
+
+        initTopologyCanvas() {
+          const canvas = document.getElementById('topologyCanvas');
+          if (!canvas) return;
+          const ctx = canvas.getContext('2d');
+          const self = this;
+          const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+          let w = 0, h = 0, dpr = 1;
+          function resize() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            w = Math.max(280, rect.width);
+            h = Math.max(240, rect.height);
+            canvas.width = Math.floor(w * dpr);
+            canvas.height = Math.floor(h * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+          resize();
+          window.addEventListener('resize', resize);
+          if ('ResizeObserver' in window && canvas.parentElement) {
+            new ResizeObserver(() => { resize(); drawTopo(true); }).observe(canvas.parentElement);
+          }
+
+          // Pre-create traveling packets per cloud link
+          const packets = [];
+          for (let i = 0; i < 6; i++) {
+            for (let k = 0; k < 4; k++) {
+              packets.push({
+                nodeIdx: i,
+                t: k / 4,
+                dir: k % 2 === 0 ? 1 : -1,
+                speed: 0.0045 + Math.random() * 0.003
+              });
+            }
+          }
+
+          function getNodePositions() {
+            const cx = w / 2;
+            const cy = h / 2;
+            const rx = Math.min(w * 0.37, 290);
+            const ry = Math.min(h * 0.36, 112);
+            const angles = [-Math.PI * 0.82, -Math.PI * 0.5, -Math.PI * 0.18, Math.PI * 0.18, Math.PI * 0.5, Math.PI * 0.82];
+            return self.cloudNodes.map((node, i) => {
+              const a = angles[i % angles.length];
+              return {
+                node,
+                x: cx + Math.cos(a) * rx,
+                y: cy + Math.sin(a) * ry,
+                r: w < 520 ? 19 : 23
+              };
+            });
+          }
+
+          function findHitNode(clientX, clientY) {
+            const rect = canvas.getBoundingClientRect();
+            const mx = clientX - rect.left;
+            const my = clientY - rect.top;
+            const positions = getNodePositions();
+            for (const p of positions) {
+              const dx = mx - p.x;
+              const dy = my - p.y;
+              if (Math.hypot(dx, dy) <= p.r + 12) return p.node;
+            }
+            return null;
+          }
+
+          canvas.addEventListener('pointermove', (e) => {
+            const hit = findHitNode(e.clientX, e.clientY);
+            self.hoveredTopoNode = hit;
+            canvas.style.cursor = hit ? 'pointer' : 'default';
+          });
+
+          canvas.addEventListener('pointerleave', () => {
+            self.hoveredTopoNode = null;
+          });
+
+          canvas.addEventListener('click', (e) => {
+            const hit = findHitNode(e.clientX, e.clientY);
+            if (hit) {
+              self.toggleSingleNodeFault(hit.id);
+              self.playAudio(hit.status === 'down' ? 'alert' : 'success');
+              self.hoveredTopoNode = hit;
+            }
+          });
+
+          let tick = 0;
+          let topoPainted = false;
+          function drawTopo(forcePaint = false) {
+            if (document.hidden && topoPainted && !forcePaint) {
+              requestAnimationFrame(() => drawTopo(false));
+              return;
+            }
+            topoPainted = true;
+            tick += 0.025 * self.trafficBoost;
+            ctx.clearRect(0, 0, w, h);
+
+            const cx = w / 2;
+            const cy = h / 2;
+            const positions = getNodePositions();
+
+            // Subtle radar concentric rings around core
+            for (let r = 1; r <= 3; r++) {
+              ctx.beginPath();
+              ctx.ellipse(cx, cy, (w * 0.13) * r, (h * 0.14) * r, 0, 0, Math.PI * 2);
+              ctx.strokeStyle = 'rgba(16, 185, 129, 0.09)';
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+
+            // Sweeping radar beam
+            if (!prefersReduced) {
+              const sweepAngle = (tick * 0.7) % (Math.PI * 2);
+              ctx.save();
+              ctx.translate(cx, cy);
+              ctx.rotate(sweepAngle);
+              const grad = ctx.createLinearGradient(0, 0, Math.min(w * 0.36, 260), 0);
+              grad.addColorStop(0, 'rgba(6, 182, 212, 0.22)');
+              grad.addColorStop(1, 'rgba(6, 182, 212, 0)');
+              ctx.fillStyle = grad;
+              ctx.beginPath();
+              ctx.moveTo(0, 0);
+              ctx.arc(0, 0, Math.min(w * 0.36, 260), -0.18, 0.18);
+              ctx.closePath();
+              ctx.fill();
+              ctx.restore();
+            }
+
+            // Draw curved fiber links from Core -> each Cloud Node
+            positions.forEach((p, idx) => {
+              const isDown = p.node.status === 'down';
+              const ctrlX = (cx + p.x) / 2 + (idx % 2 === 0 ? -18 : 18);
+              const ctrlY = (cy + p.y) / 2 + (p.y < cy ? -14 : 14);
+              p.ctrlX = ctrlX;
+              p.ctrlY = ctrlY;
+
+              ctx.save();
+              ctx.beginPath();
+              ctx.moveTo(cx, cy);
+              ctx.quadraticCurveTo(ctrlX, ctrlY, p.x, p.y);
+              if (isDown) {
+                ctx.setLineDash([6, 6]);
+                ctx.strokeStyle = 'rgba(239, 68, 68, 0.65)';
+                ctx.lineWidth = 1.8;
+              } else {
+                const isBoosted = self.trafficBoost > 1 || self.isFailoverSimulating;
+                ctx.strokeStyle = isBoosted ? 'rgba(6, 182, 212, 0.55)' : 'rgba(16, 185, 129, 0.38)';
+                ctx.lineWidth = isBoosted ? 2.4 : 1.7;
+              }
+              ctx.stroke();
+              ctx.restore();
+            });
+
+            // Animate flowing packets along healthy curves
+            if (!prefersReduced) {
+              packets.forEach((pkt) => {
+                const p = positions[pkt.nodeIdx];
+                if (!p || p.node.status === 'down') return;
+                const boost = self.trafficBoost * (self.isFailoverSimulating ? 1.5 : 1);
+                pkt.t += pkt.speed * boost;
+                if (pkt.t > 1) pkt.t -= 1;
+
+                const t = pkt.dir > 0 ? pkt.t : (1 - pkt.t);
+                const inv = 1 - t;
+                const px = inv * inv * cx + 2 * inv * t * p.ctrlX + t * t * p.x;
+                const py = inv * inv * cy + 2 * inv * t * p.ctrlY + t * t * p.y;
+
+                ctx.beginPath();
+                ctx.arc(px, py, self.trafficBoost > 1 ? 3.5 : 2.7, 0, Math.PI * 2);
+                ctx.fillStyle = pkt.dir > 0 ? '#34d399' : '#22d3ee';
+                ctx.shadowColor = pkt.dir > 0 ? '#10b981' : '#06b6d4';
+                ctx.shadowBlur = 10;
+                ctx.fill();
+                ctx.shadowBlur = 0;
+              });
+            }
+
+            // Draw Central CEDAR ANYCAST CORE Hub
+            const corePulse = 26 + Math.sin(tick * 2) * 3;
+            ctx.beginPath();
+            ctx.arc(cx, cy, corePulse + 8, 0, Math.PI * 2);
+            ctx.fillStyle = self.isFailoverSimulating ? 'rgba(245, 158, 11, 0.14)' : 'rgba(16, 185, 129, 0.14)';
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, 26, 0, Math.PI * 2);
+            ctx.fillStyle = '#0b1120';
+            ctx.fill();
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = self.isFailoverSimulating ? '#f59e0b' : '#10b981';
+            ctx.stroke();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '700 10px "JetBrains Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('CEDAR', cx, cy - 5);
+            ctx.fillStyle = '#34d399';
+            ctx.font = '600 8.5px "JetBrains Mono", monospace';
+            ctx.fillText('ANYCAST', cx, cy + 7);
+
+            // Draw 6 Cloud Nodes
+            positions.forEach((p) => {
+              const isDown = p.node.status === 'down';
+              const isHovered = self.hoveredTopoNode && self.hoveredTopoNode.id === p.node.id;
+
+              if (isDown || isHovered) {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r + 7 + Math.sin(tick * 3) * 2.5, 0, Math.PI * 2);
+                ctx.fillStyle = isDown ? 'rgba(239, 68, 68, 0.22)' : 'rgba(6, 182, 212, 0.22)';
+                ctx.fill();
+              }
+
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fillStyle = isDown ? '#2a0a0a' : '#0f172a';
+              ctx.fill();
+              ctx.lineWidth = isHovered ? 2.8 : 2;
+              ctx.strokeStyle = isDown ? '#ef4444' : (isHovered ? '#22d3ee' : '#10b981');
+              ctx.stroke();
+
+              const shortName = p.node.id.toUpperCase();
+              ctx.fillStyle = isDown ? '#fca5a5' : '#f8fafc';
+              ctx.font = '700 10px "JetBrains Mono", monospace';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(shortName, p.x, p.y - 3);
+
+              ctx.fillStyle = isDown ? '#ef4444' : '#34d399';
+              ctx.font = '600 8.5px "JetBrains Mono", monospace';
+              ctx.fillText(isDown ? 'FAULT' : (p.node.latency + 'ms'), p.x, p.y + 8);
+            });
+
+            if (!prefersReduced) requestAnimationFrame(drawTopo);
+          }
+
+          drawTopo();
+        },
+
         initCanvas() {
           const canvas = document.getElementById('treeCanvas');
           if (!canvas) return;
           const ctx = canvas.getContext('2d');
+          const self = this;
           let width = canvas.width = window.innerWidth;
           let height = canvas.height = window.innerHeight;
 
@@ -3130,63 +3738,161 @@ ${this.form.message || '（暫無額外補充，由總架構師於會議中深�
           });
 
           const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          const nodeCount = window.innerWidth < 768 ? 18 : 32;
+          const isMobile = window.innerWidth < 768;
+          const nodeCount = isMobile ? 22 : 42;
           const nodes = [];
           for (let i = 0; i < nodeCount; i++) {
             nodes.push({
               x: Math.random() * width,
               y: Math.random() * height,
-              vx: (Math.random() - 0.5) * 0.4,
-              vy: (Math.random() - 0.5) * 0.4,
-              radius: Math.random() * 2 + 1,
-              isGreen: Math.random() > 0.4
+              vx: (Math.random() - 0.5) * 0.55,
+              vy: (Math.random() - 0.5) * 0.55,
+              radius: Math.random() * 2.2 + 1.1,
+              isGreen: Math.random() > 0.38,
+              phase: Math.random() * Math.PI * 2
             });
           }
 
+          // Interactive pointer state & click burst ripples
+          const pointer = { x: -9999, y: -9999, active: false };
+          const bursts = [];
+
+          window.addEventListener('pointermove', (e) => {
+            pointer.x = e.clientX;
+            pointer.y = e.clientY;
+            pointer.active = true;
+          }, { passive: true });
+
+          window.addEventListener('pointerleave', () => {
+            pointer.active = false;
+          }, { passive: true });
+
+          window.addEventListener('pointerdown', (e) => {
+            if (prefersReduced) return;
+            bursts.push({ x: e.clientX, y: e.clientY, r: 8, maxR: isMobile ? 95 : 145, alpha: 0.55 });
+            if (bursts.length > 6) bursts.shift();
+          }, { passive: true });
+
           let lastFrame = 0;
+          let flowTime = 0;
+
+          let treePainted = false;
           function draw(ts = 0) {
-            if (document.hidden) {
+            if (document.hidden && treePainted) {
               requestAnimationFrame(draw);
               return;
             }
-            if (!prefersReduced && ts - lastFrame < 33) {
+            treePainted = true;
+            if (!prefersReduced && ts - lastFrame < 28) {
               requestAnimationFrame(draw);
               return;
             }
             lastFrame = ts;
+            flowTime += 0.012;
             ctx.clearRect(0, 0, width, height);
 
+            const isLight = self.daylightMode;
+
+            // 1. Flowing Organic Aurora Energy Ribbons
+            const ribbonCount = isMobile ? 2 : 3;
+            for (let r = 0; r < ribbonCount; r++) {
+              ctx.beginPath();
+              const baseY = height * (0.28 + r * 0.24);
+              const amp = (isMobile ? 28 : 48) + r * 14;
+              for (let x = 0; x <= width; x += 28) {
+                const y = baseY
+                  + Math.sin(x * 0.0032 + flowTime * (0.9 + r * 0.25) + r * 2.1) * amp
+                  + Math.cos(x * 0.0018 - flowTime * 0.6) * (amp * 0.45);
+                if (x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+              }
+              ctx.strokeStyle = r % 2 === 0
+                ? (isLight ? 'rgba(5, 150, 105, 0.11)' : 'rgba(16, 185, 129, 0.14)')
+                : (isLight ? 'rgba(8, 145, 178, 0.10)' : 'rgba(6, 182, 212, 0.13)');
+              ctx.lineWidth = r === 1 ? 2.2 : 1.4;
+              ctx.stroke();
+            }
+
+            // 2. Neural Mesh Connections + Traveling Luminous Data Packets
+            const maxDist = isMobile ? 130 : 165;
             for (let i = 0; i < nodes.length; i++) {
               for (let j = i + 1; j < nodes.length; j++) {
                 const dx = nodes[i].x - nodes[j].x;
                 const dy = nodes[i].y - nodes[j].y;
                 const dist = Math.sqrt(dx * dx + dy * dy);
-                if (dist < 140) {
-                  const alpha = (1 - dist / 140) * 0.25;
-                  ctx.strokeStyle = nodes[i].isGreen 
-                    ? `rgba(16, 185, 129, ${alpha})` 
+                if (dist < maxDist) {
+                  const alpha = (1 - dist / maxDist) * (isLight ? 0.22 : 0.30);
+                  ctx.strokeStyle = nodes[i].isGreen
+                    ? `rgba(16, 185, 129, ${alpha})`
                     : `rgba(6, 182, 212, ${alpha})`;
                   ctx.lineWidth = 1;
                   ctx.beginPath();
                   ctx.moveTo(nodes[i].x, nodes[i].y);
                   ctx.lineTo(nodes[j].x, nodes[j].y);
                   ctx.stroke();
+
+                  // Flowing photon along selected edges
+                  if (!prefersReduced && (i + j) % 7 === 0 && dist > 45) {
+                    const p = (flowTime * 0.55 + (i * 0.17)) % 1;
+                    const px = nodes[i].x + (nodes[j].x - nodes[i].x) * p;
+                    const py = nodes[i].y + (nodes[j].y - nodes[i].y) * p;
+                    ctx.fillStyle = nodes[i].isGreen ? 'rgba(52, 211, 153, 0.85)' : 'rgba(34, 211, 238, 0.85)';
+                    ctx.beginPath();
+                    ctx.arc(px, py, 1.8, 0, Math.PI * 2);
+                    ctx.fill();
+                  }
                 }
               }
             }
 
+            // 3. Nodes Motion + Interactive Pointer Attraction & Synaptic Threads
             for (let i = 0; i < nodes.length; i++) {
               const node = nodes[i];
-              node.x += node.vx;
-              node.y += node.vy;
+              // Organic flow drift
+              node.x += node.vx + Math.sin(flowTime + node.phase) * 0.18;
+              node.y += node.vy + Math.cos(flowTime * 0.8 + node.phase) * 0.14;
+
+              if (pointer.active) {
+                const pdx = pointer.x - node.x;
+                const pdy = pointer.y - node.y;
+                const pdist = Math.hypot(pdx, pdy);
+                if (pdist < 175 && pdist > 1) {
+                  // Subtle magnetic attraction
+                  node.x += (pdx / pdist) * 0.38;
+                  node.y += (pdy / pdist) * 0.38;
+                  // Synaptic line to cursor
+                  const pAlpha = (1 - pdist / 175) * (isLight ? 0.32 : 0.42);
+                  ctx.strokeStyle = `rgba(52, 211, 153, ${pAlpha})`;
+                  ctx.lineWidth = 1.1;
+                  ctx.beginPath();
+                  ctx.moveTo(node.x, node.y);
+                  ctx.lineTo(pointer.x, pointer.y);
+                  ctx.stroke();
+                }
+              }
 
               if (node.x < 0 || node.x > width) node.vx *= -1;
               if (node.y < 0 || node.y > height) node.vy *= -1;
+              node.x = Math.max(0, Math.min(width, node.x));
+              node.y = Math.max(0, Math.min(height, node.y));
 
               ctx.fillStyle = node.isGreen ? '#10b981' : '#06b6d4';
               ctx.beginPath();
               ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
               ctx.fill();
+            }
+
+            // 4. Expanding Click Energy Bursts
+            for (let b = bursts.length - 1; b >= 0; b--) {
+              const burst = bursts[b];
+              burst.r += 3.8;
+              burst.alpha *= 0.93;
+              ctx.beginPath();
+              ctx.arc(burst.x, burst.y, burst.r, 0, Math.PI * 2);
+              ctx.strokeStyle = `rgba(52, 211, 153, ${burst.alpha})`;
+              ctx.lineWidth = 1.6;
+              ctx.stroke();
+              if (burst.r >= burst.maxR || burst.alpha < 0.02) bursts.splice(b, 1);
             }
 
             if (!prefersReduced) requestAnimationFrame(draw);
